@@ -3,6 +3,8 @@
 Sitio de una escuela virtual de italiano (ficticia) con clases en vivo por Google Meet o Microsoft Teams.
 Proyecto final del curso de Desarrollo Web (Coderhouse). Autora: Graciela Barberi.
 
+**Sitio publicado:** https://gibarberi.github.io/piazza/
+
 ## Tecnologías
 
 - HTML5 semántico
@@ -23,6 +25,15 @@ pages/
 styles/
   styles.css
 ```
+
+## Responsive
+
+Completamente adaptadas a mobile, tablet y desktop: `index.html`, `pages/clases-en-vivo.html` y `pages/cursos.html`.
+`pages/docentes.html` y `pages/inscripcion.html` tienen la navbar de Bootstrap, estilos propios y grillas responsive.
+
+## Flujo de trabajo con Git
+
+Los cambios de la página de cursos se hicieron en la rama `feature/cursos-responsive` y después se mergearon a `main`, como se ve en el historial.
 
 ## Entregas anteriores
 
