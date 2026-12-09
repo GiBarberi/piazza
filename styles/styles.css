@@ -566,6 +566,10 @@ body {
     color: var(--color-primario);
 }
 
+.tarjeta-insignia {
+    align-self: flex-start;
+}
+
 .insignia-teams {
     background-color: var(--color-secundario);
     color: var(--color-blanco);
