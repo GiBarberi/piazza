@@ -1,22 +1,25 @@
 # Piazza · Scuola di italiano online
 
 Sitio de una escuela virtual de italiano (ficticia) con clases en vivo por Google Meet o Microsoft Teams.
+Proyecto del curso de Desarrollo Web (Coderhouse). Autora: Graciela Barberi.
 
-Proyecto del curso de Desarrollo Web (Coderhouse). - **Entrega 1:** estructura base en HTML5 semántico.
-- **Pre-entrega 2:** estilización visual con hoja de estilos externa (`styles/styles.css`): paleta de azules y verde agua sobre Cloud Dancer (Pantone 2026), tipografía Plus Jakarta Sans de Google Fonts y fondo degradé con patrón de azulejos.
+Cada entrega vive en su propia carpeta, con el sitio completo tal como se entregó:
 
-## Estructura
+| Entrega | Carpeta | Contenido |
+|---|---|---|
+| Entrega 1 | [`entrega-1/`](entrega-1/) | Estructura base en HTML5 semántico, sin estilos |
+| Pre-entrega 2 | [`entrega-2/`](entrega-2/) | Estilización visual: hoja de estilos externa, paleta de azules y verde agua sobre Cloud Dancer (Pantone 2026), Plus Jakarta Sans de Google Fonts y fondo degradé con patrón |
+
+## Estructura de cada entrega
 
 ```
 index.html
 img/        ilustraciones propias en SVG
-styles/
-  styles.css
 pages/
   cursos.html
   clases-en-vivo.html
   docentes.html
   inscripcion.html
+styles/     (desde la entrega 2)
+  styles.css
 ```
-
-Autora: Graciela Barberi
