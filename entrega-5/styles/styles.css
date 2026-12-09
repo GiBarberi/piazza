@@ -1,0 +1,823 @@
+/* =========================================================
+   PIAZZA · Scuola di italiano online
+   Hoja de estilos principal
+   Entrega 5: Bootstrap (CDN) y estados interactivos
+   Base: Entrega 4, CSS Grid y Media Queries (mobile-first)
+   Base = celular · 768px = tablet · 1024px = escritorio
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   0. RESETEO DEL BOX MODEL
+   --------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ---------------------------------------------------------
+   1. PALETA DE COLORES
+   Primario:   azul profundo  #0F3B5F
+   Secundario: azul mar       #1F6FA8
+   Acento:     verde agua     #8FD3C1
+   Fondo:      Cloud Dancer   #F0EEE9  (Pantone 11-4201, color del año 2026)
+   --------------------------------------------------------- */
+:root {
+    --color-primario: #0F3B5F;
+    --color-secundario: #1F6FA8;
+    --color-acento: #8FD3C1;
+    --color-acento-oscuro: #2E8C7E;
+    --color-fondo: #F0EEE9;
+    --color-blanco: #FFFFFF;
+    --color-noche: #0A2238;
+    --color-texto: #10243A;
+    --color-texto-suave: #4A5D6E;
+    --color-texto-claro: #DCE9F2;
+    --color-borde: #E1E5E9;
+
+    --fuente-principal: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+    --sombra-suave: 0 12px 32px rgba(15, 59, 95, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   2. BASE
+   --------------------------------------------------------- */
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-principal);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+
+/* ---------------------------------------------------------
+   3. TIPOGRAFÍA
+   --------------------------------------------------------- */
+.titulo-principal {
+    margin: 0 0 18px;
+    max-width: 16ch;
+    color: var(--color-blanco);
+    font-size: clamp(36px, 5.5vw, 58px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+
+.titulo-seccion {
+    margin: 0 0 22px;
+    color: var(--color-primario);
+    font-size: clamp(28px, 3.6vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.titulo-tarjeta {
+    margin: 0 0 8px;
+    color: var(--color-primario);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.texto {
+    margin: 0 0 14px;
+    max-width: 66ch;
+    color: var(--color-texto);
+    font-size: 1rem;
+}
+
+.titulo-claro {
+    color: var(--color-blanco);
+}
+
+.texto-claro {
+    color: var(--color-texto-claro);
+}
+
+.enlace {
+    color: var(--color-secundario);
+    font-weight: 700;
+    text-decoration-color: var(--color-acento);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+
+/* ---------------------------------------------------------
+   4. ENCABEZADO Y NAVEGACIÓN
+   --------------------------------------------------------- */
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: var(--color-blanco);
+    box-shadow: 0 2px 14px rgba(15, 59, 95, 0.06);
+}
+
+.barra-superior {
+    margin: 0;
+    padding: 8px max(20px, calc(50% - 520px));
+    background-color: var(--color-primario);
+    color: var(--color-texto-claro);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* Navbar de Bootstrap con la identidad de Piazza */
+.navbar-piazza {
+    padding: 12px 0;
+    background-color: var(--color-blanco);
+}
+
+.navbar-contenido {
+    padding: 0 max(20px, calc(50% - 520px));
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+.marca-logo {
+    width: 46px;
+    height: 46px;
+}
+
+.marca-nombre {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.navbar-piazza .navbar-toggler {
+    padding: 8px 10px;
+    border: 2px solid var(--color-borde);
+    border-radius: 12px;
+}
+
+.nav-lista {
+    gap: 4px;
+    padding-top: 12px;
+}
+
+.navbar-piazza .nav-link {
+    padding: 10px 0;
+    color: var(--color-texto);
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+}
+
+.navbar-piazza .nav-link.active {
+    color: var(--color-secundario);
+    border-bottom-color: var(--color-acento);
+}
+
+/* ---------------------------------------------------------
+   5. SECCIONES Y FONDOS
+   --------------------------------------------------------- */
+.contenido {
+    margin: 0;
+}
+
+.seccion {
+    margin: 0;
+    padding: 48px max(20px, calc(50% - 520px));
+    background-color: var(--color-fondo);
+}
+
+.seccion-alterna {
+    background-color: var(--color-blanco);
+}
+
+/* Presentación: degradé azul con patrón de azulejos */
+.seccion-presentacion {
+    padding-top: 56px;
+    padding-bottom: 56px;
+    background-color: var(--color-primario);
+    background-image:
+        url("../img/fondo-azulejo.svg"),
+        linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    background-repeat: repeat, no-repeat;
+    background-size: 80px, cover;
+}
+
+.seccion-presentacion .texto {
+    color: var(--color-texto-claro);
+    font-size: 18px;
+}
+
+/* Presentación con CSS Grid y áreas con nombre.
+   Mobile: una columna, el texto arriba y la imagen abajo. */
+.presentacion-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "texto"
+        "imagen";
+    gap: 32px;
+}
+
+.presentacion-texto {
+    grid-area: texto;
+}
+
+.presentacion-grid .figura {
+    grid-area: imagen;
+    max-width: none;
+    margin: 0;
+}
+
+/* Secciones con tarjetas en grilla: el título y la bajada ocupan todo el ancho */
+.seccion-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.seccion-grid > .titulo-seccion,
+.seccion-grid > .texto {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.seccion-grid > .tarjeta {
+    margin: 0;
+}
+
+/* Banda final de llamado a la acción */
+.seccion-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--color-noche);
+    background-image: linear-gradient(120deg, var(--color-noche) 0%, var(--color-primario) 100%);
+    text-align: center;
+}
+
+.seccion-cta .titulo-seccion,
+.seccion-cta .texto {
+    margin: 0;
+}
+
+
+/* ---------------------------------------------------------
+   6. BOTONES
+   --------------------------------------------------------- */
+.acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 0;
+}
+
+.seccion-cta .acciones {
+    margin-top: 8px;
+}
+
+.boton {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.boton-principal {
+    background-color: var(--color-acento);
+    color: var(--color-primario);
+}
+
+.boton-secundario {
+    background-color: transparent;
+    border-color: var(--color-blanco);
+    color: var(--color-blanco);
+}
+
+
+/* ---------------------------------------------------------
+   7. IMÁGENES
+   --------------------------------------------------------- */
+.figura {
+    max-width: 760px;
+    margin: 40px 0 0;
+    padding: 10px;
+    background-color: var(--color-blanco);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(10, 34, 56, 0.25);
+}
+
+.figura-imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+}
+
+.figura-texto {
+    padding: 10px 8px 4px;
+    color: var(--color-texto-suave);
+    font-size: 14px;
+}
+
+
+/* ---------------------------------------------------------
+   8. TARJETAS Y LISTAS
+   --------------------------------------------------------- */
+.lista-tarjetas {
+    list-style: none;
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 28px;
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: 18px;
+    box-shadow: var(--sombra-suave);
+}
+
+.tarjeta .titulo-tarjeta,
+.tarjeta .texto {
+    margin: 0;
+}
+
+/* Grupos de tarjetas en grilla (mobile: una columna) */
+.grupo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.grupo-grid-item {
+    display: flex;
+}
+
+.grupo-grid .tarjeta {
+    flex: 1;
+    margin: 0;
+}
+
+.seccion-alterna .tarjeta {
+    background-color: var(--color-fondo);
+    box-shadow: none;
+}
+
+.lista {
+    margin: 0 0 14px;
+    padding-left: 22px;
+}
+
+.lista li {
+    margin-bottom: 10px;
+}
+
+.lista li::marker {
+    color: var(--color-acento-oscuro);
+    font-weight: 800;
+}
+
+/* Pasos numerados en fila */
+.lista-pasos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    list-style: none;
+}
+
+.paso {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: 18px;
+}
+
+.paso-numero {
+    color: var(--color-acento-oscuro);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.paso-texto {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+/* ---------------------------------------------------------
+   9. TABLA DE HORARIOS
+   --------------------------------------------------------- */
+/* En mobile la tabla se desliza de costado sin romper la página */
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-horarios {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background-color: var(--color-blanco);
+    font-size: 15px;
+    box-shadow: var(--sombra-suave);
+}
+
+.tabla-horarios caption {
+    caption-side: top;
+    padding: 0;
+    margin-bottom: 12px;
+    color: var(--color-texto-suave);
+    font-size: 14px;
+    text-align: left;
+}
+
+.tabla-horarios th {
+    padding: 14px 16px;
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    font-weight: 700;
+    text-align: left;
+}
+
+.tabla-horarios td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+
+/* ---------------------------------------------------------
+   10. PIE DE PÁGINA
+   --------------------------------------------------------- */
+.pie {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 40px max(20px, calc(50% - 520px));
+    background-color: var(--color-noche);
+    color: var(--color-texto-claro);
+    border-top: 4px solid var(--color-acento);
+}
+
+.pie-texto {
+    font-size: 14px;
+}
+
+.pie-redes {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+}
+
+.pie-link {
+    color: var(--color-acento);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ---------------------------------------------------------
+   11. COMPONENTES DE BOOTSTRAP CON LA PALETA DE PIAZZA
+   --------------------------------------------------------- */
+
+/* Carousel de la galería */
+.galeria {
+    margin-top: 8px;
+    overflow: hidden;
+    background-color: var(--color-blanco);
+    border-radius: 22px;
+    box-shadow: var(--sombra-suave);
+}
+
+.galeria-slide {
+    margin: 0;
+}
+
+.galeria-imagen {
+    height: auto;
+}
+
+.galeria-texto {
+    padding: 24px 24px 48px;
+}
+
+.galeria-texto .texto {
+    margin: 6px 0 0;
+    color: var(--color-texto-suave);
+}
+
+.galeria-indicadores {
+    margin-bottom: 16px;
+}
+
+.galeria-indicadores [data-bs-target] {
+    width: 28px;
+    height: 6px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--color-secundario);
+}
+
+.galeria-control {
+    top: 0;
+    bottom: auto;
+    width: 15%;
+    aspect-ratio: 1 / 1;
+    max-width: 72px;
+    margin: calc(33% - 36px) 12px 0;
+    border-radius: 50%;
+    background-color: rgba(15, 59, 95, 0.55);
+    opacity: 1;
+}
+
+/* Insignias de plataforma */
+.insignia {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.insignia-meet {
+    background-color: var(--color-acento);
+    color: var(--color-primario);
+}
+
+.insignia-teams {
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+}
+
+/* Acordeón de dudas técnicas */
+.acordeon {
+    --bs-accordion-border-color: var(--color-borde);
+    --bs-accordion-border-radius: 18px;
+    --bs-accordion-inner-border-radius: 18px;
+    --bs-accordion-active-bg: var(--color-fondo);
+    --bs-accordion-active-color: var(--color-primario);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 4px rgba(143, 211, 193, 0.6);
+    max-width: 820px;
+}
+
+.acordeon-boton {
+    padding: 20px 24px;
+    color: var(--color-primario);
+    font-family: var(--fuente-principal);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.acordeon-cuerpo {
+    padding: 4px 24px 20px;
+}
+
+.acordeon-cuerpo .texto {
+    margin: 0;
+}
+
+/* Modal */
+.modal-piazza {
+    border: 0;
+    border-radius: 22px;
+    font-family: var(--fuente-principal);
+}
+
+.modal-piazza .modal-header,
+.modal-piazza .modal-body,
+.modal-piazza .modal-footer {
+    padding: 20px 24px;
+}
+
+.modal-piazza .modal-header {
+    background-color: var(--color-fondo);
+    border-radius: 22px 22px 0 0;
+}
+
+.modal-subtitulo {
+    margin: 8px 0 10px;
+    color: var(--color-secundario);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* ---------------------------------------------------------
+   12. ESTADOS INTERACTIVOS (:hover, :focus, :active)
+   --------------------------------------------------------- */
+/* Las transiciones solo se aplican si la persona no pidió reducir el movimiento */
+@media (prefers-reduced-motion: no-preference) {
+    .navbar-piazza .nav-link,
+    .boton,
+    .tarjeta,
+    .paso,
+    .enlace,
+    .pie-link,
+    .marca,
+    .galeria-control,
+    .navbar-piazza .navbar-toggler {
+        transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease,
+            box-shadow 0.25s ease, transform 0.25s ease;
+    }
+}
+
+/* Links del navbar */
+.navbar-piazza .nav-link:hover,
+.navbar-piazza .nav-link:focus-visible {
+    color: var(--color-secundario);
+    border-bottom-color: var(--color-acento);
+}
+
+.navbar-piazza .nav-link:active {
+    color: var(--color-primario);
+}
+
+.marca:hover,
+.marca:focus-visible {
+    color: var(--color-secundario);
+}
+
+.navbar-piazza .navbar-toggler:focus {
+    box-shadow: 0 0 0 4px rgba(143, 211, 193, 0.6);
+}
+
+/* Botones */
+.boton:hover,
+.boton:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(10, 34, 56, 0.25);
+}
+
+.boton-principal:hover,
+.boton-principal:focus-visible {
+    background-color: var(--color-blanco);
+    color: var(--color-primario);
+}
+
+.boton-secundario:hover,
+.boton-secundario:focus-visible {
+    background-color: var(--color-blanco);
+    color: var(--color-primario);
+}
+
+.boton:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: none;
+}
+
+.boton:focus-visible,
+.enlace:focus-visible,
+.pie-link:focus-visible,
+.galeria-control:focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 3px;
+}
+
+/* Botón principal dentro del modal: fondo claro */
+.modal-piazza .boton-principal:hover,
+.modal-piazza .boton-principal:focus-visible {
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+}
+
+/* Tarjetas y pasos */
+.tarjeta:hover,
+.paso:hover,
+.tarjeta:focus-within,
+.paso:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--color-acento);
+    box-shadow: 0 18px 40px rgba(15, 59, 95, 0.14);
+}
+
+.tarjeta:active,
+.paso:active {
+    transform: translateY(-1px);
+}
+
+/* Enlaces de texto y del pie */
+.enlace:hover,
+.enlace:focus-visible {
+    color: var(--color-primario);
+    text-decoration-color: var(--color-secundario);
+}
+
+.pie-link:hover,
+.pie-link:focus-visible {
+    color: var(--color-blanco);
+}
+
+.pie-link:active,
+.enlace:active {
+    opacity: 0.75;
+}
+
+/* Controles del carousel */
+.galeria-control:hover,
+.galeria-control:focus-visible {
+    background-color: var(--color-primario);
+    transform: scale(1.06);
+}
+
+.galeria-control:active {
+    transform: scale(0.96);
+}
+
+
+/* ---------------------------------------------------------
+   13. RESPONSIVE: TABLET (desde 768px)
+   --------------------------------------------------------- */
+@media (min-width: 768px) {
+
+    .seccion {
+        padding-top: 64px;
+        padding-bottom: 64px;
+    }
+
+    .grupo-grid,
+    .lista-pasos,
+    .seccion-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .pie {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   14. RESPONSIVE: ESCRITORIO (desde 1024px)
+   --------------------------------------------------------- */
+@media (min-width: 1024px) {
+
+    body,
+    .texto {
+        font-size: 17px;
+    }
+
+    .seccion-presentacion {
+        padding-top: 88px;
+        padding-bottom: 88px;
+    }
+
+    /* La presentación pasa a dos columnas: texto a la izquierda, imagen a la derecha */
+    .presentacion-grid {
+        grid-template-columns: 1.1fr 1fr;
+        grid-template-areas: "texto imagen";
+        align-items: center;
+        gap: 56px;
+    }
+
+    .grupo-grid-4,
+    .lista-pasos {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .seccion-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seccion-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tabla-horarios {
+        min-width: 0;
+    }
+
+    .nav-lista {
+        gap: 26px;
+        padding-top: 0;
+    }
+
+    .galeria-texto {
+        padding: 28px 40px 52px;
+    }
+}
+

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Las clases de Piazza son en vivo por Google Meet o Microsoft Teams. Cómo conectarte, cronograma semanal y qué preparar antes de tu primera clase." />
+    <title>Clases en vivo por Meet o Teams | Piazza</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" />
+    <link rel="stylesheet" href="../styles/styles.css" />
+</head>
+<body>
+
+    <header class="encabezado">
+        <p class="barra-superior">Clases en vivo por Google Meet y Microsoft Teams · Inscripciones abiertas</p>
+        <nav class="navbar navbar-expand-lg navbar-piazza" aria-label="Navegación principal">
+            <div class="container-fluid navbar-contenido">
+                <a class="navbar-brand marca" href="../index.html">
+                    <img class="marca-logo" src="../img/logo-piazza.svg" alt="Logo de Piazza: una letra P en cursiva dentro de un arco blanco sobre fondo azul, con una franja verde, blanca y roja" width="64" height="64" />
+                    <span class="marca-nombre">Piazza</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir o cerrar el menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto nav-lista">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="clases-en-vivo.html" aria-current="page">Clases en vivo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="docentes.html">Docentes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="inscripcion.html">Inscripción</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="contenido">
+
+        <section id="presentacion" class="seccion seccion-presentacion presentacion-grid">
+            <div class="presentacion-texto">
+                <h1 class="titulo-principal">Clases en vivo por Meet o Teams</h1>
+                <p class="texto">Todas las clases son en vivo. Cuando te inscribís elegís tu plataforma y, desde ese momento, el enlace de cada clase te llega al calendario.</p>
+                <p class="acciones">
+                    <a class="boton boton-principal" href="inscripcion.html">Elegí tu horario</a>
+                    <button type="button" class="boton boton-secundario" data-bs-toggle="modal" data-bs-target="#modalIngreso">Cómo entrar a la clase</button>
+                </p>
+            </div>
+            <figure class="figura">
+                <img class="figura-imagen" src="../img/clases-en-vivo.svg" alt="Una laptop con una videollamada de cuatro participantes en recuadros de colores y un globo de diálogo que dice Ciao!, sobre la frase In diretta, ovunque tu sia" width="1200" height="800" />
+                <figcaption class="figura-texto">Tu clase, en vivo y desde cualquier lugar.</figcaption>
+            </figure>
+        </section>
+
+        <section id="plataformas" class="seccion">
+            <h2 class="titulo-seccion">Elegí tu plataforma</h2>
+
+            <div class="grupo-grid">
+                <article class="tarjeta">
+                    <h3 class="titulo-tarjeta">Google Meet</h3>
+                    <p class="texto">Ideal si usás Gmail o Google Calendar. Entrás desde el navegador, sin instalar nada.</p>
+                    <p class="texto"><a class="enlace" href="https://meet.google.com/" target="_blank" rel="noopener noreferrer">Conocé Google Meet</a></p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3 class="titulo-tarjeta">Microsoft Teams</h3>
+                    <p class="texto">Ideal si usás Outlook o ya trabajás con Teams. Podés entrar desde la app o desde el navegador.</p>
+                    <p class="texto"><a class="enlace" href="https://www.microsoft.com/microsoft-teams/" target="_blank" rel="noopener noreferrer">Conocé Microsoft Teams</a></p>
+                </article>
+            </div>
+        </section>
+
+        <section id="cronograma" class="seccion seccion-alterna">
+            <h2 class="titulo-seccion">Cronograma semanal</h2>
+            <p class="texto">Horarios de Argentina (UTC−3). Cada grupo cursa dos días fijos por semana.</p>
+            <div class="tabla-contenedor">
+                <table class="tabla-horarios">
+                    <caption>Horarios de los grupos regulares</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nivel</th>
+                            <th scope="col">Días</th>
+                            <th scope="col">Horario</th>
+                            <th scope="col">Plataforma</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>A1</td>
+                            <td>Lunes y miércoles</td>
+                            <td>19:00 a 20:30</td>
+                            <td><span class="badge insignia insignia-meet">Google Meet</span></td>
+                        </tr>
+                        <tr>
+                            <td>A2</td>
+                            <td>Martes y jueves</td>
+                            <td>09:00 a 10:30</td>
+                            <td><span class="badge insignia insignia-teams">Microsoft Teams</span></td>
+                        </tr>
+                        <tr>
+                            <td>B1</td>
+                            <td>Lunes y miércoles</td>
+                            <td>18:00 a 19:30</td>
+                            <td><span class="badge insignia insignia-teams">Microsoft Teams</span></td>
+                        </tr>
+                        <tr>
+                            <td>B2</td>
+                            <td>Martes y jueves</td>
+                            <td>20:00 a 21:30</td>
+                            <td><span class="badge insignia insignia-meet">Google Meet</span></td>
+                        </tr>
+                        <tr>
+                            <td>C1 y C2</td>
+                            <td>Sábados</td>
+                            <td>10:00 a 12:00</td>
+                            <td><span class="badge insignia insignia-meet">Google Meet</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="primera-clase" class="seccion">
+            <h2 class="titulo-seccion">Antes de tu primera clase</h2>
+            <ol class="lista-pasos">
+                <li class="paso"><span class="paso-numero" aria-hidden="true">01</span><span class="paso-texto">Aceptá la invitación que te llega por correo, así la clase queda en tu calendario.</span></li>
+                <li class="paso"><span class="paso-numero" aria-hidden="true">02</span><span class="paso-texto">Probá tu cámara y tu micrófono unos minutos antes.</span></li>
+                <li class="paso"><span class="paso-numero" aria-hidden="true">03</span><span class="paso-texto">Conectate con auriculares para escuchar mejor la pronunciación.</span></li>
+                <li class="paso"><span class="paso-numero" aria-hidden="true">04</span><span class="paso-texto">Tené a mano un cuaderno: lo escrito a mano se recuerda mejor.</span></li>
+            </ol>
+        </section>
+
+        <section id="dudas-tecnicas" class="seccion seccion-alterna">
+            <h2 class="titulo-seccion">Dudas técnicas</h2>
+            <div class="accordion acordeon" id="acordeonDudas">
+                <div class="accordion-item acordeon-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed acordeon-boton" type="button" data-bs-toggle="collapse" data-bs-target="#duda1" aria-expanded="false" aria-controls="duda1">¿Necesito instalar algo para entrar?</button>
+                    </h3>
+                    <div id="duda1" class="accordion-collapse collapse" data-bs-parent="#acordeonDudas">
+                        <div class="accordion-body acordeon-cuerpo">
+                            <p class="texto">Para Google Meet no: entrás desde el navegador. Para Microsoft Teams podés usar la app o el navegador; si es tu primera vez, la app te lo ofrece al abrir el enlace.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item acordeon-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed acordeon-boton" type="button" data-bs-toggle="collapse" data-bs-target="#duda2" aria-expanded="false" aria-controls="duda2">¿Qué hago si no funciona mi micrófono?</button>
+                    </h3>
+                    <div id="duda2" class="accordion-collapse collapse" data-bs-parent="#acordeonDudas">
+                        <div class="accordion-body acordeon-cuerpo">
+                            <p class="texto">Revisá que el navegador tenga permiso para usarlo y que no esté silenciado. Mientras tanto podés participar por el chat de la clase.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item acordeon-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed acordeon-boton" type="button" data-bs-toggle="collapse" data-bs-target="#duda3" aria-expanded="false" aria-controls="duda3">¿Puedo conectarme desde el celular?</button>
+                    </h3>
+                    <div id="duda3" class="accordion-collapse collapse" data-bs-parent="#acordeonDudas">
+                        <div class="accordion-body acordeon-cuerpo">
+                            <p class="texto">Sí. Instalá la app de Meet o de Teams y entrá con el mismo enlace del calendario. Para practicar pronunciación recomendamos auriculares.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item acordeon-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed acordeon-boton" type="button" data-bs-toggle="collapse" data-bs-target="#duda4" aria-expanded="false" aria-controls="duda4">¿Qué pasa si se corta mi conexión?</button>
+                    </h3>
+                    <div id="duda4" class="accordion-collapse collapse" data-bs-parent="#acordeonDudas">
+                        <div class="accordion-body acordeon-cuerpo">
+                            <p class="texto">Volvé a abrir el enlace: la clase sigue en curso. Si no podés volver, al final tenés la grabación disponible.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="modal fade" id="modalIngreso" tabindex="-1" aria-labelledby="modalIngresoTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-piazza">
+                <div class="modal-header">
+                    <h2 class="modal-title titulo-tarjeta" id="modalIngresoTitulo">Cómo entrar a tu clase</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <h3 class="modal-subtitulo">Con Google Meet</h3>
+                    <ol class="lista lista-numerada">
+                        <li>Abrí el evento de la clase en tu Google Calendar.</li>
+                        <li>Tocá <strong>Unirse con Google Meet</strong>.</li>
+                        <li>Revisá cámara y micrófono y entrá.</li>
+                    </ol>
+                    <h3 class="modal-subtitulo">Con Microsoft Teams</h3>
+                    <ol class="lista lista-numerada">
+                        <li>Abrí la invitación en tu calendario de Outlook.</li>
+                        <li>Hacé clic en <strong>Unirse a la reunión</strong>.</li>
+                        <li>Elegí la app o el navegador y entrá.</li>
+                    </ol>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="boton boton-principal" data-bs-dismiss="modal">Entendido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pie">
+        <p class="pie-texto">&copy; 2026 Piazza, scuola di italiano online. Proyecto académico ficticio de Graciela Barberi.</p>
+        <ul class="pie-redes">
+            <li class="pie-item"><a class="pie-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li class="pie-item"><a class="pie-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li class="pie-item"><a class="pie-link" href="https://www.linkedin.com/in/gbarberi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
