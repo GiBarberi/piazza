@@ -3,7 +3,7 @@
 Sitio de una escuela virtual de italiano (ficticia) con clases en vivo por Google Meet o Microsoft Teams.
 Proyecto final del curso de Desarrollo Web (Coderhouse). Autora: Graciela Barberi.
 
-**Sitio publicado:** https://gibarberi.github.io/piazza/
+**Sitio publicado:** https://gibarberi.github.io/piazza-entrega-6/
 
 ## Tecnologías
 
