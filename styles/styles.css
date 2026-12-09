@@ -339,6 +339,14 @@ body {
 /* ---------------------------------------------------------
    8. TARJETAS Y LISTAS
    --------------------------------------------------------- */
+/* Bootstrap le da sangría a las listas: la quitamos en las listas de tarjetas, pasos y redes */
+.lista-tarjetas,
+.lista-pasos,
+.pie-redes {
+    margin: 0;
+    padding: 0;
+}
+
 .lista-tarjetas {
     list-style: none;
 }
