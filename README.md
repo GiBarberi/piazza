@@ -9,6 +9,7 @@ Cada entrega vive en su propia carpeta, con el sitio completo tal como se entreg
 |---|---|---|
 | Entrega 1 | [`entrega-1/`](entrega-1/) | Estructura base en HTML5 semántico, sin estilos |
 | Pre-entrega 2 | [`entrega-2/`](entrega-2/) | Estilización visual: hoja de estilos externa, paleta de azules y verde agua sobre Cloud Dancer (Pantone 2026), Plus Jakarta Sans de Google Fonts y fondo degradé con patrón |
+| Entrega 3 | [`entrega-3/`](entrega-3/) | Box Model y Flexbox: navbar flexible, secciones con `display: flex` y `gap`, reseteo global del box model. Páginas trabajadas: `index.html` y `pages/clases-en-vivo.html` |
 
 ## Estructura de cada entrega
 
