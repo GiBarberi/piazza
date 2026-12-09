@@ -1,6 +1,6 @@
-# Fileteado Street
+# Piazza · Scuola di italiano online
 
-Archivo visual del fileteado porteño: historia, galería, glosario y una convocatoria para sumar fotos de filetes de la calle.
+Sitio de una escuela virtual de italiano (ficticia) con clases en vivo por Google Meet o Microsoft Teams.
 
 Proyecto del curso de Desarrollo Web (Coderhouse). **Entrega 1: estructura base en HTML5 semántico, sin estilos.**
 
@@ -10,10 +10,10 @@ Proyecto del curso de Desarrollo Web (Coderhouse). **Entrega 1: estructura base 
 index.html
 img/        ilustraciones propias en SVG
 pages/
-  historia.html
-  galeria.html
-  glosario.html
-  participa.html
+  cursos.html
+  clases-en-vivo.html
+  docentes.html
+  inscripcion.html
 ```
 
 Autora: Graciela Barberi
