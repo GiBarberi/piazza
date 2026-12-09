@@ -5,69 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Piazza es una escuela virtual de italiano con clases en vivo por Google Meet o Microsoft Teams, grupos reducidos y cursos del nivel A1 al C2." />
     <title>Piazza | Escuela de italiano online con clases en vivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="styles/styles.css" />
 </head>
 <body>
 
-    <header>
-        <a href="index.html">
-            <img src="img/logo-piazza.svg" alt="Logo de Piazza: una letra P en cursiva dentro de un arco color crema sobre fondo terracota, con una franja verde, blanca y roja" width="64" height="64" />
-            Piazza
+    <header class="encabezado">
+        <a class="marca" href="index.html">
+            <img class="marca-logo" src="img/logo-piazza.svg" alt="Logo de Piazza: una letra P en cursiva dentro de un arco color crema sobre fondo terracota, con una franja verde, blanca y roja" width="64" height="64" />
+            <span class="marca-nombre">Piazza</span>
         </a>
-        <nav aria-label="Navegación principal">
-            <ul>
-                <li><a href="index.html" aria-current="page">Inicio</a></li>
-                <li><a href="pages/cursos.html">Cursos</a></li>
-                <li><a href="pages/clases-en-vivo.html">Clases en vivo</a></li>
-                <li><a href="pages/docentes.html">Docentes</a></li>
-                <li><a href="pages/inscripcion.html">Inscripción</a></li>
+        <nav class="nav-principal" aria-label="Navegación principal">
+            <ul class="nav-lista">
+                <li class="nav-item"><a class="nav-link nav-link-activa" href="index.html" aria-current="page">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/cursos.html">Cursos</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/clases-en-vivo.html">Clases en vivo</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/docentes.html">Docentes</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/inscripcion.html">Inscripción</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main class="contenido">
 
-        <section id="presentacion">
-            <h1>Aprendé italiano en vivo, desde donde estés</h1>
-            <p>En Italia, la piazza es el lugar donde la gente se encuentra a charlar. Piazza es eso mismo, pero online: grupos chicos, docentes en vivo y clases por Google Meet o Microsoft Teams, la plataforma que ya usás.</p>
-            <figure>
-                <img src="img/portada-piazza.svg" alt="Ilustración de una plaza italiana al atardecer: un edificio terracota con seis arcos, una fuente verde en el centro, el sol amarillo y un cartel con la palabra Piazza y la bandera de Italia" width="1200" height="800" />
-                <figcaption>La plaza italiana, el punto de encuentro que le da nombre a la escuela.</figcaption>
+        <section id="presentacion" class="seccion seccion-presentacion">
+            <h1 class="titulo-principal">Aprendé italiano en vivo, desde donde estés</h1>
+            <p class="texto">En Italia, la piazza es el lugar donde la gente se encuentra a charlar. Piazza es eso mismo, pero online: grupos chicos, docentes en vivo y clases por Google Meet o Microsoft Teams, la plataforma que ya usás.</p>
+            <figure class="figura">
+                <img class="figura-imagen" src="img/portada-piazza.svg" alt="Ilustración de una plaza italiana al atardecer: un edificio terracota con seis arcos, una fuente verde en el centro, el sol amarillo y un cartel con la palabra Piazza y la bandera de Italia" width="1200" height="800" />
+                <figcaption class="figura-texto">La plaza italiana, el punto de encuentro que le da nombre a la escuela.</figcaption>
             </figure>
         </section>
 
-        <section id="por-que-piazza">
-            <h2>Por qué estudiar en Piazza</h2>
-            <ul>
+        <section id="por-que-piazza" class="seccion">
+            <h2 class="titulo-seccion">Por qué estudiar en Piazza</h2>
+            <ul class="lista-tarjetas">
                 <li>
-                    <article>
-                        <h3>Clases 100% en vivo</h3>
-                        <p>Nada de videos grabados: cada clase es un encuentro real con tu docente y tu grupo.</p>
+                    <article class="tarjeta">
+                        <h3 class="titulo-tarjeta">Clases 100% en vivo</h3>
+                        <p class="texto">Nada de videos grabados: cada clase es un encuentro real con tu docente y tu grupo.</p>
                     </article>
                 </li>
                 <li>
-                    <article>
-                        <h3>Grupos de hasta 8 personas</h3>
-                        <p>Grupos chicos para que hables en todas las clases, no solo para que escuches.</p>
+                    <article class="tarjeta">
+                        <h3 class="titulo-tarjeta">Grupos de hasta 8 personas</h3>
+                        <p class="texto">Grupos chicos para que hables en todas las clases, no solo para que escuches.</p>
                     </article>
                 </li>
                 <li>
-                    <article>
-                        <h3>Meet o Teams, vos elegís</h3>
-                        <p>Te sumás desde el navegador o la app, con el enlace que llega a tu calendario.</p>
+                    <article class="tarjeta">
+                        <h3 class="titulo-tarjeta">Meet o Teams, vos elegís</h3>
+                        <p class="texto">Te sumás desde el navegador o la app, con el enlace que llega a tu calendario.</p>
                     </article>
                 </li>
                 <li>
-                    <article>
-                        <h3>Niveles del Marco Común Europeo</h3>
-                        <p>Del A1 al C2, con preparación para las certificaciones oficiales CILS y CELI.</p>
+                    <article class="tarjeta">
+                        <h3 class="titulo-tarjeta">Niveles del Marco Común Europeo</h3>
+                        <p class="texto">Del A1 al C2, con preparación para las certificaciones oficiales CILS y CELI.</p>
                     </article>
                 </li>
             </ul>
         </section>
 
-        <section id="como-funciona">
-            <h2>Cómo funciona</h2>
-            <ol>
+        <section id="como-funciona" class="seccion">
+            <h2 class="titulo-seccion">Cómo funciona</h2>
+            <ol class="lista lista-numerada">
                 <li>Hacés una prueba de nivel gratuita.</li>
                 <li>Elegís tu curso, tu horario y tu plataforma.</li>
                 <li>Recibís el enlace de cada clase en tu calendario.</li>
@@ -77,12 +81,12 @@
 
     </main>
 
-    <footer>
-        <p>&copy; 2026 Piazza, scuola di italiano online. Proyecto académico ficticio de Graciela Barberi.</p>
-        <ul>
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-            <li><a href="https://www.linkedin.com/in/gbarberi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    <footer class="pie">
+        <p class="pie-texto">&copy; 2026 Piazza, scuola di italiano online. Proyecto académico ficticio de Graciela Barberi.</p>
+        <ul class="pie-redes">
+            <li class="pie-item"><a class="pie-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li class="pie-item"><a class="pie-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li class="pie-item"><a class="pie-link" href="https://www.linkedin.com/in/gbarberi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         </ul>
     </footer>
 

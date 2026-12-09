@@ -5,39 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Inscribite en Piazza: prueba de nivel gratuita, qué incluye cada curso y respuestas a las preguntas frecuentes." />
     <title>Inscripción y preguntas frecuentes | Piazza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="../styles/styles.css" />
 </head>
 <body>
 
-    <header>
-        <a href="../index.html">
-            <img src="../img/logo-piazza.svg" alt="Logo de Piazza: una letra P en cursiva dentro de un arco color crema sobre fondo terracota, con una franja verde, blanca y roja" width="64" height="64" />
-            Piazza
+    <header class="encabezado">
+        <a class="marca" href="../index.html">
+            <img class="marca-logo" src="../img/logo-piazza.svg" alt="Logo de Piazza: una letra P en cursiva dentro de un arco color crema sobre fondo terracota, con una franja verde, blanca y roja" width="64" height="64" />
+            <span class="marca-nombre">Piazza</span>
         </a>
-        <nav aria-label="Navegación principal">
-            <ul>
-                <li><a href="../index.html">Inicio</a></li>
-                <li><a href="cursos.html">Cursos</a></li>
-                <li><a href="clases-en-vivo.html">Clases en vivo</a></li>
-                <li><a href="docentes.html">Docentes</a></li>
-                <li><a href="inscripcion.html" aria-current="page">Inscripción</a></li>
+        <nav class="nav-principal" aria-label="Navegación principal">
+            <ul class="nav-lista">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="cursos.html">Cursos</a></li>
+                <li class="nav-item"><a class="nav-link" href="clases-en-vivo.html">Clases en vivo</a></li>
+                <li class="nav-item"><a class="nav-link" href="docentes.html">Docentes</a></li>
+                <li class="nav-item"><a class="nav-link nav-link-activa" href="inscripcion.html" aria-current="page">Inscripción</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main class="contenido">
 
-        <section id="presentacion">
-            <h1>Inscripción</h1>
-            <p>Las inscripciones están abiertas. Empezá con la prueba de nivel gratuita y en pocos días tenés tu lugar en un grupo.</p>
-            <figure>
-                <img src="../img/inscripcion-ticket.svg" alt="Un ticket color crema sobre fondo amarillo con la bandera de Italia, la palabra Iscrizioni en letras terracota, la palabra Aperte y, separado por una línea punteada, el nivel A1" width="1200" height="800" />
-                <figcaption>Iscrizioni aperte: tu lugar en la plaza te espera.</figcaption>
+        <section id="presentacion" class="seccion seccion-presentacion">
+            <h1 class="titulo-principal">Inscripción</h1>
+            <p class="texto">Las inscripciones están abiertas. Empezá con la prueba de nivel gratuita y en pocos días tenés tu lugar en un grupo.</p>
+            <figure class="figura">
+                <img class="figura-imagen" src="../img/inscripcion-ticket.svg" alt="Un ticket color crema sobre fondo amarillo con la bandera de Italia, la palabra Iscrizioni en letras terracota, la palabra Aperte y, separado por una línea punteada, el nivel A1" width="1200" height="800" />
+                <figcaption class="figura-texto">Iscrizioni aperte: tu lugar en la plaza te espera.</figcaption>
             </figure>
         </section>
 
-        <section id="pasos">
-            <h2>Cómo inscribirte</h2>
-            <ol>
+        <section id="pasos" class="seccion">
+            <h2 class="titulo-seccion">Cómo inscribirte</h2>
+            <ol class="lista lista-numerada">
                 <li>Hacé la prueba de nivel online, que dura unos 20 minutos.</li>
                 <li>Recibí por correo tu nivel y los grupos disponibles.</li>
                 <li>Elegí tu horario y tu plataforma: Google Meet o Microsoft Teams.</li>
@@ -45,9 +49,9 @@
             </ol>
         </section>
 
-        <section id="incluye">
-            <h2>Qué incluye cada curso</h2>
-            <ul>
+        <section id="incluye" class="seccion">
+            <h2 class="titulo-seccion">Qué incluye cada curso</h2>
+            <ul class="lista">
                 <li>Clases en vivo con docente</li>
                 <li>Material digital de cada unidad</li>
                 <li>Grabación de la clase por si un día no podés conectarte</li>
@@ -55,38 +59,38 @@
             </ul>
         </section>
 
-        <section id="preguntas-frecuentes">
-            <h2>Preguntas frecuentes</h2>
+        <section id="preguntas-frecuentes" class="seccion">
+            <h2 class="titulo-seccion">Preguntas frecuentes</h2>
 
-            <article>
-                <h3>¿Necesito saber algo de italiano para empezar?</h3>
-                <p>No. El nivel A1 está pensado para empezar de cero.</p>
+            <article class="tarjeta">
+                <h3 class="titulo-tarjeta">¿Necesito saber algo de italiano para empezar?</h3>
+                <p class="texto">No. El nivel A1 está pensado para empezar de cero.</p>
             </article>
 
-            <article>
-                <h3>¿Puedo cambiar de plataforma después de inscribirme?</h3>
-                <p>Sí. Avisanos antes de la próxima clase y te mandamos los enlaces nuevos.</p>
+            <article class="tarjeta">
+                <h3 class="titulo-tarjeta">¿Puedo cambiar de plataforma después de inscribirme?</h3>
+                <p class="texto">Sí. Avisanos antes de la próxima clase y te mandamos los enlaces nuevos.</p>
             </article>
 
-            <article>
-                <h3>¿Qué pasa si falto a una clase?</h3>
-                <p>Te queda la grabación y el material de la unidad para ponerte al día.</p>
+            <article class="tarjeta">
+                <h3 class="titulo-tarjeta">¿Qué pasa si falto a una clase?</h3>
+                <p class="texto">Te queda la grabación y el material de la unidad para ponerte al día.</p>
             </article>
 
-            <article>
-                <h3>¿El certificado de Piazza es oficial?</h3>
-                <p>No. Es un certificado de la escuela. Para una certificación oficial te preparamos para rendir los exámenes CILS o CELI.</p>
+            <article class="tarjeta">
+                <h3 class="titulo-tarjeta">¿El certificado de Piazza es oficial?</h3>
+                <p class="texto">No. Es un certificado de la escuela. Para una certificación oficial te preparamos para rendir los exámenes CILS o CELI.</p>
             </article>
         </section>
 
     </main>
 
-    <footer>
-        <p>&copy; 2026 Piazza, scuola di italiano online. Proyecto académico ficticio de Graciela Barberi.</p>
-        <ul>
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-            <li><a href="https://www.linkedin.com/in/gbarberi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    <footer class="pie">
+        <p class="pie-texto">&copy; 2026 Piazza, scuola di italiano online. Proyecto académico ficticio de Graciela Barberi.</p>
+        <ul class="pie-redes">
+            <li class="pie-item"><a class="pie-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li class="pie-item"><a class="pie-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li class="pie-item"><a class="pie-link" href="https://www.linkedin.com/in/gbarberi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         </ul>
     </footer>
 
