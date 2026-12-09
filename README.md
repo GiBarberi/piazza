@@ -3,7 +3,7 @@
 Sitio de una escuela virtual de italiano (ficticia) con clases en vivo por Google Meet o Microsoft Teams.
 
 Proyecto del curso de Desarrollo Web (Coderhouse). - **Entrega 1:** estructura base en HTML5 semántico.
-- **Pre-entrega 2:** estilización visual con hoja de estilos externa (`styles/styles.css`): paleta terracota, verde y ocre, tipografías Fraunces y Nunito Sans de Google Fonts y fondo de azulejos.
+- **Pre-entrega 2:** estilización visual con hoja de estilos externa (`styles/styles.css`): paleta de azules y verde agua sobre Cloud Dancer (Pantone 2026), tipografía Plus Jakarta Sans de Google Fonts y fondo degradé con patrón de azulejos.
 
 ## Estructura
 
