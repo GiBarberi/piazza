@@ -4,7 +4,7 @@ Proyecto final del curso de Desarrollo Web (Coderhouse). Autora: Graciela Barber
 
 Sitio web estático de 5 páginas para una escuela virtual de italiano (ficticia) con clases en vivo por Google Meet o Microsoft Teams.
 
-**🌐 Sitio desplegado:** _(link de Vercel, se completa al publicar)_
+**🌐 Sitio desplegado en Vercel:** https://piazza-chi.vercel.app/
 
 ## Páginas
 
