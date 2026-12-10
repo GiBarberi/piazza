@@ -1,96 +1,109 @@
 # Piazza · Scuola di italiano online
-## Entrega 9 · SEO on-page y accesibilidad
 
-Sitio de una escuela virtual de italiano (ficticia) con clases en vivo por Google Meet o Microsoft Teams.
-Proyecto del curso de Desarrollo Web (Coderhouse). Autora: Graciela Barberi.
+Proyecto final del curso de Desarrollo Web (Coderhouse). Autora: Graciela Barberi.
 
-**Sitio publicado:** https://gibarberi.github.io/piazza-entrega-9/
+Sitio web estático de 5 páginas para una escuela virtual de italiano (ficticia) con clases en vivo por Google Meet o Microsoft Teams.
 
-## SEO on-page
+**🌐 Sitio desplegado:** _(link de Vercel, se completa al publicar)_
 
-Cada página tiene su propio `<title>`, su `meta description` y sus keywords integradas en el `<h1>`, los `<h2>` y el texto, sin repetirlas de más. No se usa `meta keywords` porque Google no la tiene en cuenta. Además se sumaron etiquetas Open Graph (para compartir en redes), `meta robots` y el favicon.
+## Páginas
 
-| Página | Keyword principal | `<title>` | `<h1>` |
-|---|---|---|---|
-| `index.html` | escuela de italiano online, clases en vivo | Escuela de italiano online con clases en vivo \| Piazza | Aprendé italiano online con clases en vivo |
-| `pages/cursos.html` | cursos de italiano online, niveles A1 a C2 | Cursos de italiano online del A1 al C2 \| Piazza | Cursos de italiano online |
-| `pages/clases-en-vivo.html` | clases de italiano en vivo, Google Meet, Teams | Clases de italiano en vivo por Google Meet o Teams \| Piazza | Clases de italiano en vivo por Meet o Teams |
-| `pages/docentes.html` | profesores de italiano, método comunicativo | Profesores de italiano y método comunicativo \| Piazza | Profesores de italiano y método |
-| `pages/inscripcion.html` | inscripción curso de italiano, prueba de nivel gratis | Inscripción a cursos de italiano y prueba de nivel gratis \| Piazza | Inscripción a los cursos de italiano |
-
-## HTML semántico
-
-- Un solo `<h1>` por página y jerarquía de títulos sin saltos (h1 → h2 → h3).
-- El bloque de texto de cada presentación pasó de `<div>` a `<header>` de su sección.
-- Las tarjetas de plataformas pasaron de un `<div>` a una lista `<ul>` / `<li>`, igual que el resto de los grupos de tarjetas.
-- Los `<div>` que quedan son los que exige Bootstrap (navbar, carousel, modal, acordeón) o el contenedor con scroll de la tabla.
-
-## Nombres de archivos
-
-Las imágenes se renombraron con nombres descriptivos que incluyen keywords:
-
-| Antes | Después |
+| Archivo | Contenido |
 |---|---|
-| `portada-piazza.svg` | `escuela-italiano-online-plaza.svg` |
-| `cursos-niveles.svg` | `niveles-cursos-italiano-a1-c2.svg` |
-| `clases-en-vivo.svg` | `clases-italiano-en-vivo-videollamada.svg` |
-| `docentes-dialogo.svg` | `dialogo-en-italiano-buongiorno.svg` |
-| `inscripcion-ticket.svg` | `inscripcion-cursos-italiano.svg` |
-| `fondo-azulejo.svg` | `patron-azulejos-italianos.svg` |
+| `index.html` | Inicio: presentación, por qué Piazza, cómo funcionan los cursos, galería (carousel) y llamado a la acción |
+| `pages/cursos.html` | Niveles del A1 al C2 y cursos especiales |
+| `pages/clases-en-vivo.html` | Plataformas, horarios, pasos para la primera clase, modal y acordeón de dudas técnicas |
+| `pages/docentes.html` | Profesores y método comunicativo |
+| `pages/inscripcion.html` | Pasos para inscribirse, qué incluye cada curso y preguntas frecuentes |
 
-## Accesibilidad
+## Tecnologías
 
-- Todas las imágenes tienen `alt` descriptivo (qué muestra la imagen, no "imagen" ni "foto").
-- **Contraste:** se auditaron las 5 páginas con [axe-core](https://github.com/dequelabs/axe-core) según WCAG 2 AA, en celular y escritorio: **0 errores**, incluido el contraste de texto y fondo.
-- La tabla de horarios, que en celular se desliza de costado, ahora se puede enfocar con el teclado (`tabindex="0"`, `role="region"` y `aria-label`) y muestra un contorno visible al enfocarla.
-- Se mantienen los estados `:focus-visible`, los `aria-label` de la navbar, el carousel y el modal, y el respeto a "reducir movimiento" en las animaciones.
+- **HTML5 semántico:** `header`, `nav`, `main`, `section`, `article`, `footer`, `figure`; un solo `h1` por página.
+- **SCSS** con arquitectura de partials, compilado a `styles/style.css`.
+- **Bootstrap 5.3** por CDN: navbar responsiva con menú hamburguesa en las 5 páginas, carousel, modal, acordeón e insignias, todo estilado desde SCSS con la paleta propia.
+- **AOS 2.3.4** por CDN: animaciones al hacer scroll.
+- **Google Fonts:** Plus Jakarta Sans.
 
-## Estructura SCSS
+## Estructura de archivos
 
 ```
+index.html
+pages/
+  cursos.html
+  clases-en-vivo.html
+  docentes.html
+  inscripcion.html
+assets/
+  img/                     ilustraciones propias en SVG, con nombres descriptivos
 scss/
-├── main.scss              # único punto de entrada (con @use)
+├── main.scss              único punto de entrada: solo @use
 ├── utilities/
-│   ├── _variables.scss    # paleta, tipografía, sombras, radios, breakpoints
-│   └── _mixins.scss       # desde(), padding-lateral(), transicion, foco-visible, lista-limpia, caja(), elevar-al-hover
+│   ├── _variables.scss    paleta, tipografía, sombras, radios, espaciado, breakpoints
+│   └── _mixins.scss       mixins con parámetros, placeholders para @extend y función rem()
 ├── base/
-│   ├── _base.scss         # reseteo del box model y body
-│   └── _tipografia.scss   # títulos, textos y enlaces
+│   ├── _base.scss         reseteo, body y @keyframes
+│   └── _tipografia.scss   títulos, textos y enlaces
 ├── layout/
-│   ├── _header.scss       # encabezado fijo y barra superior
-│   ├── _nav.scss          # navbar de Bootstrap personalizada
-│   ├── _secciones.scss    # bandas, presentación con grid y banda final
-│   └── _footer.scss       # pie de página
+│   ├── _header.scss
+│   ├── _nav.scss          navbar de Bootstrap personalizada
+│   ├── _secciones.scss
+│   └── _footer.scss
 └── components/
     ├── _buttons.scss
-    ├── _cards.scss        # tarjetas, grillas de tarjetas y pasos
+    ├── _cards.scss
     ├── _figuras.scss
     ├── _listas.scss
     ├── _tabla.scss
-    ├── _carousel.scss     # carousel de Bootstrap
-    ├── _insignias.scss    # badges de Bootstrap
-    ├── _acordeon.scss     # acordeón de Bootstrap
-    └── _modal.scss        # modal de Bootstrap
-css/
-└── style.css              # generado por la compilación: no se edita a mano
+    ├── _carousel.scss
+    ├── _insignias.scss
+    ├── _acordeon.scss
+    └── _modal.scss
+styles/
+  style.css                CSS compilado (no se edita a mano)
 ```
 
-- **Variables:** ningún partial de `layout/` o `components/` tiene colores escritos a mano; todos usan `utilities/_variables.scss`.
-- **Nesting y `&`:** estados (`&:hover`, `&:focus-visible`, `&:active`), modificadores (`&-principal`, `&-logo`) y media queries anidados en cada componente.
-- **Mobile-first:** los breakpoints se aplican con el mixin `desde($bp-tablet)` y `desde($bp-escritorio)`.
+## SCSS aplicado
 
-## Cómo compilar
+- **Variables:** todos los colores, sombras, radios, espaciados y breakpoints viven en `_variables.scss`; ningún componente tiene valores escritos a mano.
+- **Nesting y `&`:** estados (`&:hover`, `&:focus-visible`, `&:active`), modificadores (`&-principal`, `&-logo`) y media queries anidados.
+- **Mixins con parámetros:** `desde($ancho)`, `boton-variante($fondo, $texto, $fondo-hover, $texto-hover, $borde)`, `animar-entrada($nombre, $duracion, $retraso)`, `escalonar($cantidad, $paso)`, `caja($padding)`, `padding-lateral($vertical)`.
+- **@extend:** placeholders `%superficie` (tarjetas y pasos) y `%titulo` (títulos).
+- **Operadores:** escala de espaciado (`$espacio * 3`), función `rem()` con `math.div`, demoras calculadas en un bucle `@for`.
 
-Con [Dart Sass](https://sass-lang.com/install) instalado:
+## Responsive
+
+Mobile-first con media queries en `768px` (tablet) y `1024px` (escritorio). Las 5 páginas se probaron en 12 anchos entre 375px y 1400px: sin scroll horizontal ni elementos comprimidos o cortados.
+
+## Animaciones
+
+- **Nativas (SCSS):** `@keyframes aparecer-arriba` y `aparecer-zoom` en la presentación de cada página, y `transition` en botones, tarjetas, links y navbar.
+- **Librería (AOS):** títulos, tarjetas, pasos, galería, tabla y acordeón aparecen al hacer scroll.
+- Todo respeta la preferencia "reducir movimiento" del sistema.
+
+## SEO y accesibilidad
+
+- Cada página tiene `<title>`, `meta description` y `meta keywords` propios, más Open Graph y favicon.
+- Todas las imágenes tienen `alt` descriptivo.
+- Auditoría con axe-core (WCAG 2 AA) en celular y escritorio: 0 errores, incluido el contraste.
+
+## Cómo compilar el SCSS
 
 ```bash
-sass scss/main.scss css/style.css --no-source-map
+sass scss/main.scss styles/style.css --no-source-map
+# o en modo watch
+sass --watch scss/main.scss:styles/style.css
 ```
 
-O en modo watch mientras se trabaja:
+## Entregas anteriores
 
-```bash
-sass --watch scss/main.scss:css/style.css
-```
-
-En VS Code también funciona la extensión **Live Sass Compiler** apuntando la salida a `css/style.css`.
+| Entrega | Repositorio |
+|---|---|
+| 1 · Estructura HTML | https://github.com/GiBarberi/piazza-entrega-1 |
+| 2 · Estilos | https://github.com/GiBarberi/piazza-entrega-2 |
+| 3 · Flexbox | https://github.com/GiBarberi/piazza-entrega-3 |
+| 4 · Grid y responsive | https://github.com/GiBarberi/piazza-entrega-4 |
+| 5 · Bootstrap | https://github.com/GiBarberi/piazza-entrega-5 |
+| 6 · Git y GitHub Pages | https://github.com/GiBarberi/piazza-entrega-6 |
+| 7 · Arquitectura SCSS | https://github.com/GiBarberi/piazza-entrega-7 |
+| 8 · Animaciones y responsive | https://github.com/GiBarberi/piazza-entrega-8 |
+| 9 · SEO y accesibilidad | https://github.com/GiBarberi/piazza-entrega-9 |
