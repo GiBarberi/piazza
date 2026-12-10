@@ -1,0 +1,27 @@
+// =========================================================
+// components/_figuras.scss
+// Imágenes con marco blanco y leyenda.
+// =========================================================
+@use "../utilities/variables" as *;
+
+.figura {
+    max-width: 760px;
+    margin: 40px 0 0;
+    padding: 10px;
+    background-color: $color-blanco;
+    border-radius: 20px;
+    box-shadow: $sombra-figura;
+
+    &-imagen {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+    }
+
+    &-texto {
+        padding: 10px 8px 4px;
+        color: $color-texto-suave;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,26 @@
+// =========================================================
+// PIAZZA · Scuola di italiano online
+// main.scss: único punto de entrada.
+// Se compila a css/style.css con:  sass scss/main.scss css/style.css
+// =========================================================
+
+// Base
+@use "base/base";
+@use "base/tipografia";
+
+// Layout
+@use "layout/header";
+@use "layout/nav";
+@use "layout/secciones";
+@use "layout/footer";
+
+// Componentes
+@use "components/buttons";
+@use "components/figuras";
+@use "components/cards";
+@use "components/listas";
+@use "components/tabla";
+@use "components/carousel";
+@use "components/insignias";
+@use "components/acordeon";
+@use "components/modal";

@@ -1,0 +1,19 @@
+// =========================================================
+// components/_listas.scss
+// Listas con viñetas y números en el color de acento.
+// =========================================================
+@use "../utilities/variables" as *;
+
+.lista {
+    margin: 0 0 14px;
+    padding-left: 22px;
+
+    li {
+        margin-bottom: 10px;
+
+        &::marker {
+            color: $color-acento-oscuro;
+            font-weight: $peso-extra;
+        }
+    }
+}

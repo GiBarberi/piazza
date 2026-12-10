@@ -1,0 +1,55 @@
+// =========================================================
+// layout/_footer.scss
+// Pie de página: copyright a un lado y redes al otro.
+// =========================================================
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+.pie {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    @include padding-lateral(40px);
+    background-color: $color-noche;
+    color: $color-texto-claro;
+    border-top: 4px solid $color-acento;
+
+    @include desde($bp-tablet) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &-texto {
+        font-size: 14px;
+    }
+
+    &-redes {
+        @include lista-limpia;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+    }
+
+    &-link {
+        color: $color-acento;
+        font-size: 15px;
+        font-weight: $peso-bold;
+        text-decoration: none;
+        @include transicion;
+
+        &:hover,
+        &:focus-visible {
+            color: $color-blanco;
+        }
+
+        &:focus-visible {
+            @include foco-visible;
+        }
+
+        &:active {
+            opacity: 0.75;
+        }
+    }
+}

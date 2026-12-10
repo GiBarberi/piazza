@@ -1,0 +1,65 @@
+// =========================================================
+// utilities/_variables.scss
+// Todos los valores que se repiten en el sitio viven acá.
+// Ningún partial de layout o components escribe un color
+// "a mano": siempre usa estas variables.
+// =========================================================
+
+// ---------- Paleta ----------
+// Primario:   azul profundo
+// Secundario: azul mar
+// Acento:     verde agua
+// Fondo:      Cloud Dancer (Pantone 11-4201, color del año 2026)
+$color-primario: #0F3B5F;
+$color-secundario: #1F6FA8;
+$color-acento: #8FD3C1;
+$color-acento-oscuro: #2E8C7E;
+$color-fondo: #F0EEE9;
+$color-blanco: #FFFFFF;
+$color-noche: #0A2238;
+$color-texto: #10243A;
+$color-texto-suave: #4A5D6E;
+$color-texto-claro: #DCE9F2;
+$color-borde: #E1E5E9;
+
+// ---------- Tipografía ----------
+$fuente-principal: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+$peso-normal: 400;
+$peso-medio: 500;
+$peso-semi: 600;
+$peso-bold: 700;
+$peso-extra: 800;
+
+// ---------- Sombras ----------
+$sombra-suave: 0 12px 32px rgba($color-primario, 0.08);
+$sombra-elevada: 0 18px 40px rgba($color-primario, 0.14);
+$sombra-figura: 0 24px 60px rgba($color-noche, 0.25);
+$sombra-boton: 0 10px 24px rgba($color-noche, 0.25);
+$anillo-foco: 0 0 0 4px rgba($color-acento, 0.6);
+
+// ---------- Bordes redondeados ----------
+$radio-chico: 12px;
+$radio-medio: 18px;
+$radio-grande: 22px;
+$radio-pildora: 999px;
+
+// ---------- Layout ----------
+// Margen lateral fluido: 20px en celular y contenido centrado
+// a 1040px de ancho en pantallas grandes.
+$padding-lateral: max(20px, calc(50% - 520px));
+
+// ---------- Breakpoints (mobile-first) ----------
+$bp-tablet: 768px;
+$bp-escritorio: 1024px;
+
+// ---------- Espaciado (escala basada en operadores) ----------
+// Unidad base de 4px: el resto de los espacios se calculan multiplicando.
+$espacio: 4px;
+$espacio-chico: $espacio * 3;      // 12px
+$espacio-medio: $espacio * 5;      // 20px
+$espacio-grande: $espacio * 7;     // 28px
+
+// ---------- Animación ----------
+$transicion-duracion: 0.25s;
+$animacion-duracion: 0.8s;
+$animacion-curva: cubic-bezier(0.22, 1, 0.36, 1);

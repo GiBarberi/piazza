@@ -1,0 +1,26 @@
+// =========================================================
+// components/_insignias.scss
+// Insignias (badges de Bootstrap) para las plataformas.
+// =========================================================
+@use "../utilities/variables" as *;
+
+.insignia {
+    padding: 6px 10px;
+    border-radius: $radio-pildora;
+    font-size: 13px;
+    font-weight: $peso-bold;
+
+    &-meet {
+        background-color: $color-acento;
+        color: $color-primario;
+    }
+
+    &-teams {
+        background-color: $color-secundario;
+        color: $color-blanco;
+    }
+}
+
+.tarjeta-insignia {
+    align-self: flex-start;
+}

@@ -1,0 +1,110 @@
+// =========================================================
+// utilities/_mixins.scss
+// Bloques de estilo reutilizables.
+// =========================================================
+@use "sass:math";
+@use "variables" as *;
+
+// Media query mobile-first: los estilos se suman desde el ancho indicado
+@mixin desde($ancho) {
+    @media (min-width: $ancho) {
+        @content;
+    }
+}
+
+// Margen lateral fluido del sitio (mismo ancho de contenido en todas las bandas)
+@mixin padding-lateral($vertical: 0) {
+    padding: $vertical $padding-lateral;
+}
+
+// Transición suave; solo se aplica si la persona no pidió reducir el movimiento
+@mixin transicion {
+    @media (prefers-reduced-motion: no-preference) {
+        transition: color $transicion-duracion ease, background-color $transicion-duracion ease,
+            border-color $transicion-duracion ease, box-shadow $transicion-duracion ease,
+            transform $transicion-duracion ease;
+    }
+}
+
+// Contorno visible al navegar con teclado
+@mixin foco-visible {
+    outline: 3px solid $color-acento;
+    outline-offset: 3px;
+}
+
+// Lista sin viñetas ni sangría (Bootstrap agrega sangría a ul y ol)
+@mixin lista-limpia {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// Caja blanca con borde y esquinas redondeadas (tarjetas y pasos).
+// Comparte la superficie con @extend y solo cambia el padding.
+@mixin caja($padding: $espacio-grande) {
+    @extend %superficie;
+    padding: $padding;
+}
+
+// ---------- Placeholders para @extend ----------
+// Un placeholder (%) no genera CSS por sí solo: aparece solo
+// en los selectores que lo extienden, agrupados en una regla.
+%superficie {
+    background-color: $color-blanco;
+    border: 1px solid $color-borde;
+    border-radius: $radio-medio;
+}
+
+%titulo {
+    font-weight: $peso-bold;
+    color: $color-primario;
+}
+
+// Elevación al pasar el mouse o al enfocar algo adentro
+@mixin elevar-al-hover {
+    &:hover,
+    &:focus-within {
+        transform: translateY(-4px);
+        border-color: $color-acento;
+        box-shadow: $sombra-elevada;
+    }
+
+    &:active {
+        transform: translateY(-1px);
+    }
+}
+
+// Variante de botón: colores de base y de hover como parámetros
+@mixin boton-variante($fondo, $texto, $fondo-hover, $texto-hover, $borde: transparent) {
+    background-color: $fondo;
+    border-color: $borde;
+    color: $texto;
+
+    &:hover,
+    &:focus-visible {
+        background-color: $fondo-hover;
+        color: $texto-hover;
+    }
+}
+
+// Animación de entrada con @keyframes: nombre, duración y demora como parámetros.
+// Solo se anima si la persona no pidió reducir el movimiento.
+@mixin animar-entrada($nombre: aparecer-arriba, $duracion: $animacion-duracion, $retraso: 0s) {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: $nombre $duracion $animacion-curva $retraso both;
+    }
+}
+
+// Demora escalonada para una serie de elementos hermanos (1.º, 2.º, 3.º...)
+@mixin escalonar($cantidad, $paso: 0.12s) {
+    @for $i from 1 through $cantidad {
+        &:nth-child(#{$i}) {
+            animation-delay: $paso * ($i - 1);
+        }
+    }
+}
+
+// Convierte px a rem con una división (base 16px)
+@function rem($px) {
+    @return math.div($px, 16px) * 1rem;
+}

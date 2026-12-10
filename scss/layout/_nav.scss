@@ -1,0 +1,86 @@
+// =========================================================
+// layout/_nav.scss
+// Navbar de Bootstrap (CDN) personalizada con la identidad de Piazza.
+// =========================================================
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+.navbar-piazza {
+    padding: 12px 0;
+    background-color: $color-blanco;
+
+    .navbar-toggler {
+        padding: 8px 10px;
+        border: 2px solid $color-borde;
+        border-radius: $radio-chico;
+        @include transicion;
+
+        &:focus {
+            box-shadow: $anillo-foco;
+        }
+    }
+
+    .nav-link {
+        padding: 10px 0;
+        color: $color-texto;
+        font-size: 15px;
+        font-weight: $peso-semi;
+        border-bottom: 3px solid transparent;
+        @include transicion;
+
+        &.active {
+            color: $color-secundario;
+            border-bottom-color: $color-acento;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: $color-secundario;
+            border-bottom-color: $color-acento;
+        }
+
+        &:active {
+            color: $color-primario;
+        }
+    }
+}
+
+.navbar-contenido {
+    @include padding-lateral;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: $color-primario;
+    text-decoration: none;
+    @include transicion;
+
+    &:hover,
+    &:focus-visible {
+        color: $color-secundario;
+    }
+
+    &-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    &-nombre {
+        font-size: 26px;
+        font-weight: $peso-extra;
+        letter-spacing: -0.02em;
+    }
+}
+
+.nav-lista {
+    gap: 4px;
+    padding-top: 12px;
+
+    @include desde($bp-escritorio) {
+        gap: 26px;
+        padding-top: 0;
+    }
+}

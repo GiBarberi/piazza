@@ -1,0 +1,139 @@
+// =========================================================
+// layout/_secciones.scss
+// Bandas de contenido, presentación con CSS Grid y banda final.
+// =========================================================
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+.contenido {
+    margin: 0;
+}
+
+.seccion {
+    margin: 0;
+    @include padding-lateral(48px);
+    background-color: $color-fondo;
+
+    @include desde($bp-tablet) {
+        padding-top: 64px;
+        padding-bottom: 64px;
+    }
+
+    &-alterna {
+        background-color: $color-blanco;
+    }
+
+    // Presentación: degradé azul con patrón de azulejos
+    &-presentacion {
+        padding-top: 56px;
+        padding-bottom: 56px;
+        background-color: $color-primario;
+        background-image:
+            url("../img/patron-azulejos-italianos.svg"),
+            linear-gradient(135deg, $color-primario 0%, $color-secundario 100%);
+        background-repeat: repeat, no-repeat;
+        background-size: 80px, cover;
+
+        @include desde($bp-tablet) {
+            padding-top: 64px;
+            padding-bottom: 64px;
+        }
+
+        @include desde($bp-escritorio) {
+            padding-top: 88px;
+            padding-bottom: 88px;
+        }
+
+        .texto {
+            color: $color-texto-claro;
+            font-size: 18px;
+        }
+    }
+
+    // Secciones con tarjetas en grilla: el título y la bajada ocupan todo el ancho
+    &-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+
+        @include desde($bp-tablet) {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        @include desde($bp-escritorio) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        > .titulo-seccion,
+        > .texto {
+            grid-column: 1 / -1;
+            margin: 0;
+        }
+
+        > .tarjeta {
+            margin: 0;
+        }
+    }
+
+    &-grid-2 {
+        @include desde($bp-escritorio) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    // Banda final de llamado a la acción
+    &-cta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        background-color: $color-noche;
+        background-image: linear-gradient(120deg, $color-noche 0%, $color-primario 100%);
+        text-align: center;
+
+        .titulo-seccion,
+        .texto {
+            margin: 0;
+        }
+
+        .acciones {
+            margin-top: 8px;
+        }
+    }
+}
+
+// Presentación con CSS Grid y áreas con nombre.
+// Mobile: una columna, el texto arriba y la imagen abajo.
+.presentacion-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "texto"
+        "imagen";
+    gap: 32px;
+
+    @include desde($bp-escritorio) {
+        grid-template-columns: 1.1fr 1fr;
+        grid-template-areas: "texto imagen";
+        align-items: center;
+        gap: 56px;
+    }
+
+    .figura {
+        grid-area: imagen;
+        max-width: none;
+        margin: 0;
+        @include animar-entrada(aparecer-zoom, 1s, 0.3s);
+    }
+}
+
+.presentacion-texto {
+    grid-area: texto;
+
+    // Título, bajada y botones entran escalonados al cargar la página
+    > * {
+        @include animar-entrada(aparecer-arriba);
+        @include escalonar(3, 0.15s);
+    }
+}

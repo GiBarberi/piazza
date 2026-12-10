@@ -1,0 +1,31 @@
+// =========================================================
+// components/_acordeon.scss
+// Acordeón de Bootstrap: se personaliza con sus variables CSS.
+// =========================================================
+@use "../utilities/variables" as *;
+
+.acordeon {
+    --bs-accordion-border-color: #{$color-borde};
+    --bs-accordion-border-radius: #{$radio-medio};
+    --bs-accordion-inner-border-radius: #{$radio-medio};
+    --bs-accordion-active-bg: #{$color-fondo};
+    --bs-accordion-active-color: #{$color-primario};
+    --bs-accordion-btn-focus-box-shadow: #{$anillo-foco};
+    max-width: 820px;
+
+    &-boton {
+        padding: 20px 24px;
+        color: $color-primario;
+        font-family: $fuente-principal;
+        font-size: 17px;
+        font-weight: $peso-bold;
+    }
+
+    &-cuerpo {
+        padding: 4px 24px 20px;
+
+        .texto {
+            margin: 0;
+        }
+    }
+}

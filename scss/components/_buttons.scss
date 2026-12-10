@@ -1,0 +1,48 @@
+// =========================================================
+// components/_buttons.scss
+// Botones de acción y su contenedor.
+// =========================================================
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+.acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $espacio-chico;
+    margin: $espacio-grande 0 0;
+}
+
+.boton {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 2px solid transparent;
+    border-radius: $radio-pildora;
+    font-size: 16px;
+    font-weight: $peso-bold;
+    text-decoration: none;
+    @include transicion;
+
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: $sombra-boton;
+    }
+
+    &-principal {
+        @include boton-variante($color-acento, $color-primario, $color-blanco, $color-primario);
+    }
+
+    &-secundario {
+        @include boton-variante(transparent, $color-blanco, $color-blanco, $color-primario, $color-blanco);
+    }
+
+    &:active {
+        transform: translateY(0) scale(0.98);
+        box-shadow: none;
+    }
+
+    &:focus-visible {
+        @include foco-visible;
+    }
+}

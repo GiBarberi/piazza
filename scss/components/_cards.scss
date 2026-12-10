@@ -1,0 +1,98 @@
+// =========================================================
+// components/_cards.scss
+// Tarjetas, grupos de tarjetas en grilla y pasos numerados.
+// =========================================================
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+.lista-tarjetas {
+    @include lista-limpia;
+}
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+    @include caja;
+    box-shadow: $sombra-suave;
+    @include transicion;
+
+    .titulo-tarjeta,
+    .texto {
+        margin: 0;
+    }
+
+    // En las bandas blancas la tarjeta toma el color de fondo y pierde la sombra
+    .seccion-alterna & {
+        background-color: $color-fondo;
+        box-shadow: none;
+    }
+
+    @include elevar-al-hover;
+}
+
+// Grupos de tarjetas en grilla (mobile: una columna)
+.grupo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    @include desde($bp-tablet) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    &-item {
+        display: flex;
+    }
+
+    .tarjeta {
+        flex: 1;
+        margin: 0;
+    }
+}
+
+.grupo-grid-4 {
+    @include desde($bp-escritorio) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+// Pasos numerados en fila
+.lista-pasos {
+    @include lista-limpia;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+
+    @include desde($bp-tablet) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    @include desde($bp-escritorio) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.paso {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    @include caja(24px);
+    @include transicion;
+    @include elevar-al-hover;
+
+    &-numero {
+        color: $color-acento-oscuro;
+        font-size: 28px;
+        font-weight: $peso-extra;
+        line-height: 1;
+    }
+
+    &-texto {
+        font-size: 16px;
+        font-weight: $peso-medio;
+    }
+}

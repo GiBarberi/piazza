@@ -1,0 +1,74 @@
+// =========================================================
+// components/_carousel.scss
+// Carousel de Bootstrap para la galería, con la paleta propia.
+// =========================================================
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+.galeria {
+    margin-top: 8px;
+    overflow: hidden;
+    background-color: $color-blanco;
+    border-radius: $radio-grande;
+    box-shadow: $sombra-suave;
+
+    &-slide {
+        margin: 0;
+    }
+
+    &-imagen {
+        height: auto;
+    }
+
+    &-texto {
+        padding: 24px 24px 48px;
+
+        @include desde($bp-escritorio) {
+            padding: 28px 40px 52px;
+        }
+
+        .texto {
+            margin: 6px 0 0;
+            color: $color-texto-suave;
+        }
+    }
+
+    &-indicadores {
+        margin-bottom: 16px;
+
+        [data-bs-target] {
+            width: 28px;
+            height: 6px;
+            border: 0;
+            border-radius: $radio-pildora;
+            background-color: $color-secundario;
+        }
+    }
+
+    &-control {
+        top: 0;
+        bottom: auto;
+        width: 15%;
+        aspect-ratio: 1 / 1;
+        max-width: 72px;
+        margin: calc(33% - 36px) 12px 0;
+        border-radius: 50%;
+        background-color: rgba($color-primario, 0.55);
+        opacity: 1;
+        @include transicion;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $color-primario;
+            transform: scale(1.06);
+        }
+
+        &:focus-visible {
+            @include foco-visible;
+        }
+
+        &:active {
+            transform: scale(0.96);
+        }
+    }
+}

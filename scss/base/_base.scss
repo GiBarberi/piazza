@@ -1,0 +1,53 @@
+// =========================================================
+// base/_base.scss
+// Reseteo del box model y estilos globales a etiquetas.
+// =========================================================
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: $color-fondo;
+    color: $color-texto;
+    font-family: $fuente-principal;
+    font-size: 16px;
+    font-weight: $peso-normal;
+    line-height: 1.65;
+
+    @include desde($bp-escritorio) {
+        font-size: 17px;
+    }
+}
+
+
+// ---------- Animaciones nativas (@keyframes) ----------
+// Entrada suave: el elemento sube unos píxeles mientras aparece.
+@keyframes aparecer-arriba {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Entrada con leve zoom, para las imágenes de presentación.
+@keyframes aparecer-zoom {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

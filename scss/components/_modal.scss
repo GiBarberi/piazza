@@ -1,0 +1,38 @@
+// =========================================================
+// components/_modal.scss
+// Modal de Bootstrap con la paleta de Piazza.
+// =========================================================
+@use "../utilities/variables" as *;
+
+.modal-piazza {
+    border: 0;
+    border-radius: $radio-grande;
+    font-family: $fuente-principal;
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 20px 24px;
+    }
+
+    .modal-header {
+        background-color: $color-fondo;
+        border-radius: $radio-grande $radio-grande 0 0;
+    }
+
+    // Dentro del modal el fondo es claro: el hover del botón principal va en azul
+    .boton-principal {
+        &:hover,
+        &:focus-visible {
+            background-color: $color-secundario;
+            color: $color-blanco;
+        }
+    }
+}
+
+.modal-subtitulo {
+    margin: 8px 0 10px;
+    color: $color-secundario;
+    font-size: 16px;
+    font-weight: $peso-bold;
+}

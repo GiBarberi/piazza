@@ -1,0 +1,54 @@
+// =========================================================
+// components/_tabla.scss
+// Tabla de horarios. En mobile se desliza de costado.
+// =========================================================
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+
+    // Se puede enfocar con teclado para desplazarla en celular
+    &:focus-visible {
+        @include foco-visible;
+    }
+}
+
+.tabla-horarios {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background-color: $color-blanco;
+    font-size: 15px;
+    box-shadow: $sombra-suave;
+
+    @include desde($bp-escritorio) {
+        min-width: 0;
+    }
+
+    caption {
+        caption-side: top;
+        padding: 0;
+        margin-bottom: 12px;
+        color: $color-texto-suave;
+        font-size: 14px;
+        text-align: left;
+    }
+
+    th,
+    td {
+        padding: 14px 16px;
+    }
+
+    th {
+        background-color: $color-primario;
+        color: $color-blanco;
+        font-weight: $peso-bold;
+        text-align: left;
+    }
+
+    td {
+        border-bottom: 1px solid $color-borde;
+    }
+}

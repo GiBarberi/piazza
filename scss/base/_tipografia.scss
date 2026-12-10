@@ -1,0 +1,73 @@
+// =========================================================
+// base/_tipografia.scss
+// Jerarquía tipográfica: títulos, textos y enlaces.
+// =========================================================
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+.titulo-principal {
+    margin: 0 0 18px;
+    max-width: 16ch;
+    color: $color-blanco;
+    font-size: clamp(36px, 5.5vw, 58px);
+    font-weight: $peso-extra;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+
+.titulo-seccion {
+    @extend %titulo;
+    margin: 0 0 22px;
+    font-size: clamp(28px, 3.6vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.titulo-tarjeta {
+    @extend %titulo;
+    margin: 0 0 8px;
+    font-size: rem(20px);
+    line-height: 1.35;
+}
+
+.texto {
+    margin: 0 0 14px;
+    max-width: 66ch;
+    color: $color-texto;
+    font-size: 1rem;
+
+    @include desde($bp-escritorio) {
+        font-size: 17px;
+    }
+}
+
+.titulo-claro {
+    color: $color-blanco;
+}
+
+.texto-claro {
+    color: $color-texto-claro;
+}
+
+.enlace {
+    color: $color-secundario;
+    font-weight: $peso-bold;
+    text-decoration-color: $color-acento;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    @include transicion;
+
+    &:hover,
+    &:focus-visible {
+        color: $color-primario;
+        text-decoration-color: $color-secundario;
+    }
+
+    &:focus-visible {
+        @include foco-visible;
+    }
+
+    &:active {
+        opacity: 0.75;
+    }
+}

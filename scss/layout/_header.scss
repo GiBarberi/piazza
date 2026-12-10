@@ -1,0 +1,24 @@
+// =========================================================
+// layout/_header.scss
+// Encabezado fijo arriba y barra superior de avisos.
+// =========================================================
+@use "../utilities/variables" as *;
+@use "../utilities/mixins" as *;
+
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: $color-blanco;
+    box-shadow: 0 2px 14px rgba($color-primario, 0.06);
+}
+
+.barra-superior {
+    margin: 0;
+    @include padding-lateral(8px);
+    background-color: $color-primario;
+    color: $color-texto-claro;
+    font-size: 13px;
+    font-weight: $peso-medio;
+    letter-spacing: 0.02em;
+}
