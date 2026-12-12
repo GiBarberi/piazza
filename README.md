@@ -84,6 +84,7 @@ Mobile-first con media queries en `768px` (tablet) y `1024px` (escritorio). Las 
 
 - Cada página tiene `<title>`, `meta description` y `meta keywords` propios, más Open Graph y favicon.
 - Todas las imágenes tienen `alt` descriptivo.
+- Las fotos (docentes y clase en vivo) están en formato WebP, con ancho y alto declarados y carga diferida (`loading="lazy"`) fuera de la primera pantalla.
 - Auditoría con axe-core (WCAG 2 AA) en celular y escritorio: 0 errores, incluido el contraste.
 
 ## Cómo compilar el SCSS

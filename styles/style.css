@@ -493,6 +493,16 @@ body {
 .tarjeta .texto {
   margin: 0;
 }
+.tarjeta-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
 .seccion-alterna .tarjeta {
   background-color: #F0EEE9;
   box-shadow: none;
