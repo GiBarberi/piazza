@@ -106,7 +106,7 @@
         <section id="galeria" class="seccion seccion-alterna">
             <h2 class="titulo-seccion" data-aos="fade-up">Un paseo por la escuela</h2>
             <p class="texto">Recorré la escuela en cinco imágenes: los niveles, las clases y la forma en que aprendemos.</p>
-            <div id="galeriaPiazza" class="carousel slide galeria" data-bs-ride="carousel" data-aos="zoom-in" aria-label="Galería de Piazza">
+            <div id="galeriaPiazza" class="carousel slide galeria" data-bs-ride="carousel" data-aos="zoom-in" role="region" aria-roledescription="carrusel" aria-label="Galería de Piazza">
                 <div class="carousel-indicators galeria-indicadores">
                     <button type="button" data-bs-target="#galeriaPiazza" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Ver imagen 1"></button>
                     <button type="button" data-bs-target="#galeriaPiazza" data-bs-slide-to="1" aria-label="Ver imagen 2"></button>
@@ -184,11 +184,13 @@
 
     <footer class="pie">
         <p class="pie-texto">&copy; 2026 Piazza, scuola di italiano online. Proyecto académico ficticio de Graciela Barberi.</p>
-        <ul class="pie-redes">
-            <li class="pie-item"><a class="pie-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li class="pie-item"><a class="pie-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-            <li class="pie-item"><a class="pie-link" href="https://www.linkedin.com/in/gbarberi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        </ul>
+        <nav class="pie-nav" aria-label="Redes sociales">
+            <ul class="pie-redes">
+                <li class="pie-item"><a class="pie-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li class="pie-item"><a class="pie-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+                <li class="pie-item"><a class="pie-link" href="https://www.linkedin.com/in/gbarberi" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+        </nav>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
