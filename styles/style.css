@@ -469,6 +469,19 @@ body {
   color: #4A5D6E;
   font-size: 14px;
 }
+.figura-foto {
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(10, 34, 56, 0.45);
+}
+.figura-foto .figura-imagen {
+  border-radius: 0;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
 
 .lista-tarjetas {
   margin: 0;

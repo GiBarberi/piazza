@@ -1,6 +1,6 @@
 // =========================================================
 // components/_figuras.scss
-// Imágenes con marco blanco y leyenda.
+// Imágenes con marco blanco y leyenda, y variante foto sin marco.
 // =========================================================
 @use "../utilities/variables" as *;
 
@@ -23,5 +23,22 @@
         padding: 10px 8px 4px;
         color: $color-texto-suave;
         font-size: 14px;
+    }
+
+    // Variante foto: sin marco blanco, bordes redondeados y sombra profunda
+    // (misma estética que las fotos de Parliamo)
+    &-foto {
+        padding: 0;
+        background-color: transparent;
+        border: 1px solid rgba($color-blanco, 0.15);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba($color-noche, 0.45);
+
+        .figura-imagen {
+            border-radius: 0;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
     }
 }
